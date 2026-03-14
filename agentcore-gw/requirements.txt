@@ -1,4 +1,4 @@
-os 
-requests
+bedrock-agentcore
 strands-agents
-strands-agents-tools
+bedrock-agentcore-starter-toolkit
+requests

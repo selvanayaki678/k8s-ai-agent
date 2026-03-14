@@ -1,0 +1,15 @@
+agentcore configure -e agent-core-app.py -s3 bedrock-agentcore-codebuild-sources-975049967930-us-east-1
+
+
+TOKEN=$(curl -s -X POST "https://us-east-18z2ixourg.auth.us-east-1.amazoncognito.com/oauth2/token" \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "grant_type=client_credentials&client_id=2nist1p754n4c3vig2dvg88u38&client_secret=3e2do63tdk9ou7j04ekdopdi9c90qas0ip653jl5jdl7qc9r0fj" \
+  | python3 -c "import sys,json; print(json.load(sys.stdin)['access_token'])")
+
+
+
+curl -X POST \
+  "https://bedrock-agentcore.us-east-1.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-east-1%3A975049967930%3Aruntime%2Fagent_core_app-4t5viPEqr7/invocations" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $TOKEN" \
+  -d '{"prompt": "Is there a table for 2 tonight at 7pm?"}'

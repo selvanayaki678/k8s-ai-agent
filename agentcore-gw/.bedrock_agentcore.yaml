@@ -1,0 +1,62 @@
+default_agent: agent_core_app
+agents:
+  agent_core_app:
+    name: agent_core_app
+    language: python
+    node_version: '20'
+    entrypoint: /home/selva/k8s-ai-agent/agentcore-gw/agent-core-app.py
+    deployment_type: direct_code_deploy
+    runtime_type: PYTHON_3_12
+    platform: linux/arm64
+    container_runtime: null
+    source_path: /home/selva/k8s-ai-agent/agentcore-gw
+    aws:
+      execution_role: arn:aws:iam::975049967930:role/AmazonBedrockAgentCoreSDKRuntime-us-east-1-70dda7d137
+      execution_role_auto_create: false
+      account: '975049967930'
+      region: us-east-1
+      ecr_repository: null
+      ecr_auto_create: false
+      s3_path: bedrock-agentcore-codebuild-sources-975049967930-us-east-1
+      s3_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+        network_mode_config: null
+      protocol_configuration:
+        server_protocol: HTTP
+      observability:
+        enabled: true
+      lifecycle_configuration:
+        idle_runtime_session_timeout: null
+        max_lifetime: null
+    bedrock_agentcore:
+      agent_id: agent_core_app-4t5viPEqr7
+      agent_arn: arn:aws:bedrock-agentcore:us-east-1:975049967930:runtime/agent_core_app-4t5viPEqr7
+      agent_session_id: 1c15aa8f-b4b7-42f0-8d4a-aa4627289cd6
+    codebuild:
+      project_name: null
+      execution_role: null
+      source_bucket: null
+    memory:
+      mode: NO_MEMORY
+      memory_id: null
+      memory_arn: null
+      memory_name: null
+      event_expiry_days: 30
+      first_invoke_memory_check_done: false
+      was_created_by_toolkit: false
+    identity:
+      credential_providers: []
+      workload: null
+    aws_jwt:
+      enabled: false
+      audiences: []
+      signing_algorithm: ES384
+      issuer_url: null
+      duration_seconds: 300
+    authorizer_configuration: null
+    request_header_configuration: null
+    oauth_configuration: null
+    api_key_env_var_name: null
+    api_key_credential_provider_name: null
+    is_generated_by_agentcore_create: false
