@@ -1,0 +1,35 @@
+[
+  {
+    "description": "Get current weather information for any location",
+    "inputSchema": {
+      "properties": {
+        "location": {
+          "description": "The location (e.g., Seattle, WA, Tokyo, Japan)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "location"
+      ],
+      "type": "object"
+    },
+    "name": "get_weather"
+  },
+  {
+    "description": "Get current time for a specific timezone",
+    "inputSchema": {
+      "properties": {
+        "timezone": {
+          "description": "Timezone (e.g., America/New_York, Asia/Tokyo, Europe/London)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "timezone"
+      ],
+      "type": "object"
+    },
+    "name": "get_time"
+  }
+
+]

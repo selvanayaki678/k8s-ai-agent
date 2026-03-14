@@ -1,0 +1,175 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Restaurant Reservation API",
+    "version": "1.0.0",
+    "description": "API for checking availability and booking restaurant reservations"
+  },
+  "paths": {
+    "/checkAvailability": {
+      "post": {
+        "summary": "Check table availability",
+        "description": "Check if tables are available for a specific date, time, and party size",
+        "operationId": "checkAvailability",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "description": "Reservation date in YYYY-MM-DD format",
+                    "example": "2026-02-15"
+                  },
+                  "time": {
+                    "type": "string",
+                    "description": "Reservation time in HH:MM format (24-hour)",
+                    "example": "19:00"
+                  },
+                  "partySize": {
+                    "type": "integer",
+                    "description": "Number of people in the party",
+                    "example": 4
+                  }
+                },
+                "required": ["date", "time", "partySize"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Availability check result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "available": {
+                      "type": "boolean",
+                      "description": "Whether tables are available"
+                    },
+                    "date": {
+                      "type": "string",
+                      "description": "Requested date"
+                    },
+                    "time": {
+                      "type": "string",
+                      "description": "Requested time"
+                    },
+                    "partySize": {
+                      "type": "integer",
+                      "description": "Party size"
+                    },
+                    "availableTables": {
+                      "type": "integer",
+                      "description": "Number of available tables"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Human-readable message"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bookTable": {
+      "post": {
+        "summary": "Book a table reservation",
+        "description": "Create a new table reservation with customer details",
+        "operationId": "bookTable",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "description": "Reservation date in YYYY-MM-DD format",
+                    "example": "2026-02-15"
+                  },
+                  "time": {
+                    "type": "string",
+                    "description": "Reservation time in HH:MM format (24-hour)",
+                    "example": "19:00"
+                  },
+                  "partySize": {
+                    "type": "integer",
+                    "description": "Number of people in the party",
+                    "example": 4
+                  },
+                  "customerName": {
+                    "type": "string",
+                    "description": "Name for the reservation",
+                    "example": "John Doe"
+                  },
+                  "customerPhone": {
+                    "type": "string",
+                    "description": "Contact phone number",
+                    "example": "+1-555-0123"
+                  },
+                  "specialRequests": {
+                    "type": "string",
+                    "description": "Any special requests (dietary restrictions, seating preferences, etc.)",
+                    "example": "Window seat preferred, vegetarian options needed"
+                  }
+                },
+                "required": ["date", "time", "partySize", "customerName", "customerPhone"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Booking confirmation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "Whether the booking was successful"
+                    },
+                    "confirmationNumber": {
+                      "type": "string",
+                      "description": "Unique confirmation number for the reservation"
+                    },
+                    "date": {
+                      "type": "string",
+                      "description": "Reservation date"
+                    },
+                    "time": {
+                      "type": "string",
+                      "description": "Reservation time"
+                    },
+                    "partySize": {
+                      "type": "integer",
+                      "description": "Party size"
+                    },
+                    "customerName": {
+                      "type": "string",
+                      "description": "Customer name"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "Confirmation message"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+# Python dependencies for local testing
+# Install with: pip install -r requirements.txt
+
+# AWS SDK
+boto3>=1.34.0
+
+# For local DynamoDB testing (optional)
+# boto3-stubs[dynamodb]>=1.34.0
+
+# For local testing without AWS
+# moto>=4.2.0  # Mocks AWS services locally
